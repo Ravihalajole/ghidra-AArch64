@@ -96,6 +96,7 @@ public class InsertBytesWidget extends ReusableDialogComponentProvider implement
 		addWorkPanel(createWorkPanel());
 		addApplyButton();
 		addCancelButton();
+		setCancelButtonText("Close");
 	}
 
 	/**
@@ -272,6 +273,12 @@ public class InsertBytesWidget extends ReusableDialogComponentProvider implement
 		AddressSetView executeSet = program.getMemory().getExecuteSet();
 		AddressSetView initializedAddressSet = program.getMemory().getAllInitializedAddressSet();
 		Address minExecInitAddress = executeSet.findFirstAddressInCommon(initializedAddressSet);
+
+		if (minExecInitAddress == null) {
+			msgPanel.setMessageText("No initialized executable memory to pseudo disassemble the " +
+				"pattern.", Messages.ERROR);
+			return;
+		}
 
 		List<InstructionMetadata> instructions = new ArrayList<>();
 
